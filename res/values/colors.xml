@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base44 brand palette (from your video, approximated) -->
+    <color name="b44_onPrimary">#FFFFFF</color>
+    <color name="b44_primaryContainer">#332A70</color>
+    <color name="b44_onPrimaryContainer">#EAE7F7</color>
+
+    <color name="b44_primary_20">#331BBF8A</color>   <!-- 20% alpha over green for track -->
+    <color name="b44_outline_30">#4DE5E7EF</color>   <!-- 30% alpha -->
+
+    <!-- light green background for Find My Phone -->
+    <color name="b44_green_20">#2fb99b</color>
+    <!-- 20% opacity green (hex: 28C76F) -->
+
+    <!-- light purple background for Remote Sound -->
+    <color name="b44_purple_20">#885da7</color>
+    <!-- 20% opacity purple (hex: A855F7) -->
+
+    <!-- light blue background for Location Services -->
+    <color name="b44_blue_20">#5d9ed6</color>
+
+
+    <color name="b44_onSecondary">#0E1A25</color>
+
+    <color name="b44_onBackground">#1B1D20</color>
+
+    <color name="b44_onSurface">#2A2E34</color>
+
+    <color name="b44_accent">#10B981</color>      <!-- optional green accent -->
+    <color name="b44_onError">#FFFFFF</color>
+
+    <color name="b44_primary">#20194B</color>
+    <color name="b44_on_primary">#FFFFFF</color>
+
+    <color name="b44_secondary">#859CB4</color>
+    <color name="b44_on_secondary">#0E1A25</color>
+
+    <color name="b44_background">#FCFCFD</color>
+    <color name="b44_surface">#FFFFFF</color>
+    <color name="b44_on_surface">#2A2E34</color>
+
+    <color name="b44_outline">#E5E7EB</color>
+    <color name="b44_error">#DC2626</color>
+
+    <!-- Text colors -->
+    <color name="primary_text">@color/b44_on_surface</color>
+    <color name="secondary_text">#6B7280</color>
+    <color name="tertiary_text">@color/secondary_text</color>
+
+    <!-- If other parts of the app use these names, keep these aliases too -->
+    <color name="text_primary">@color/primary_text</color>
+    <color name="text_secondary">@color/secondary_text</color>
+    <color name="text_tertiary">@color/tertiary_text</color>
+
+    <color name="b44_primary_dark">#17123A</color>   <!-- missing in your build -->
+
+
+
+
+    <!-- Text colors -->
+
+    <!-- Aliases for legacy style references -->
+    <color name="primary">@color/b44_primary</color>          <!-- used by old AppCompat theme -->
+    <color name="primary_dark">@color/b44_primary_dark</color>
+    <color name="accent">#10B981</color>                      <!-- your green accent -->
+    <color name="accent_dark">#0C9068</color>
+
+    <color name="b44_green">#22C79A</color>
+
+    <color name="badge_purple">#6E56CF</color>   <!-- Storage Used -->
+    <color name="badge_green">#22C55E</color>    <!-- Device Status -->
+    <color name="badge_blue">#3B82F6</color>     <!-- Last Sync -->
+    <color name="badge_orange">#F97316</color>   <!-- Security -->
+
+    <color name="nav_bg">#0E2147</color>         <!-- dark navy drawer -->
+    <color name="nav_item">#E7EEF9</color>       <!-- light text/icons -->
+    <color name="nav_item_disabled">#80E7EEF9</color>
+    <color name="nav_ripple">#1FFFFFFF</color>
+
+    <!-- Light chip backgrounds (10–15% tint) -->
+    <color name="chip_bg_messages">#EAF2FF</color>  <!-- blue 10% -->
+    <color name="chip_bg_contacts">#EAF0FF</color>  <!-- indigo-ish 10% -->
+    <color name="chip_bg_photos">#F6F1FF</color>    <!-- purple 10% -->
+    <color name="chip_bg_notes">#FFF6EA</color>     <!-- orange 10% -->
+    <color name="chip_bg_calendar">#EFFFF7</color>  <!-- green 10% -->
+
+    <!-- Matching chip icon/text colors -->
+    <color name="chip_fg_messages">#3B82F6</color>
+    <color name="chip_fg_contacts">#2563EB</color>
+    <color name="chip_fg_photos">#6E56CF</color>
+    <color name="chip_fg_notes">#F97316</color>
+    <color name="chip_fg_calendar">#22C55E</color>
+
+    <color name="white">#FFFFFF</color>
+
+    <color name="adaptive_icon_background">#FFFFFF</color>
+    <color name="navigation_bar_light">@color/primary_text</color>
+    <color name="navigation_bar_dark">@android:color/black</color>
+
+    <!-- Envelope/bubble colors kept for compatibility (if still used) -->
+    <color name="envelope_light">#111b43</color>
+    <color name="envelope_dark">#da7152</color>
+    <color name="envelope_grey">#acaca2</color>
+    <color name="bubble">@color/b44_primary</color>
+    <color name="bubble_dark">@color/b44_primary_dark</color>
+    <color name="bubble_text">#F1F1F1</color>
+    <color name="syncing">#2fb99b</color>
+
+
+    <!-- If some code still uses these names -->
+</resources>

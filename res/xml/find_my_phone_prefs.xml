@@ -1,0 +1,94 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- === Find My Phone (card) === -->
+
+    <Preference
+        app:key="fmp_header"
+        app:selectable="false"
+        app:layout="@layout/pref_header_find_my_phone"
+        app:iconSpaceReserved="false"/>
+
+
+
+    <SwitchPreferenceCompat
+        app:key="fmp_enabled"
+        app:title="Find My Phone"
+        app:summary="Allow this device to be found when lost"
+        app:defaultValue="true"
+        app:iconSpaceReserved="false"
+        app:layout="@layout/pref_item_switch_leading_icon"/>
+
+    <!-- status chip -->
+    <Preference
+        app:key="fmp_status"
+        app:selectable="false"
+        app:title="Protection Active"
+        app:iconSpaceReserved="false"
+        app:layout="@layout/pref_item_status_chip" />
+
+
+    <!-- === Remote Sound (card) === -->
+    <PreferenceCategory
+        app:title="Remote Sound"
+        app:icon="@drawable/ic_speaker_18"
+        app:layout="@layout/pref_category_card_purple"/>
+
+    <Preference
+        app:key="fmp_sound_label"
+        app:selectable="false"
+        app:title="Alert Sound"
+        app:summary="Sound played when located from cloud"
+        app:iconSpaceReserved="false"
+        app:layout="@layout/pref_item_card" />
+
+    <DropDownPreference
+        app:key="fmp_alert_sound"
+        app:title=""
+        app:entries="@array/fmp_alert_entries"
+        app:entryValues="@array/fmp_alert_values"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false"
+        app:widgetLayout="@layout/pref_dropdown_widget" />
+
+    <!-- === Location Services (card) === -->
+    <PreferenceCategory
+        app:title="Location Services"
+        app:icon="@drawable/ic_nav_pin_outline"
+        app:layout="@layout/pref_category_card_blue"/>
+
+    <SwitchPreferenceCompat
+        app:key="fmp_share_location"
+        app:title="Share My Location"
+        app:summary="Periodically send location to Fig Cloud"
+        app:defaultValue="true"
+        app:iconSpaceReserved="false"
+        app:widgetLayout="@layout/pref_switch_widget"
+        app:layout="@layout/pref_item_switch_divided" />
+
+    <SwitchPreferenceCompat
+        app:key="fmp_find_my_network"
+        app:title="Find My Network"
+        app:summary="Locate even when offline via Bluetooth"
+        app:defaultValue="true"
+        app:iconSpaceReserved="false"
+        app:widgetLayout="@layout/pref_switch_widget"
+        app:layout="@layout/pref_item_switch_divided" />
+
+    <!-- last one uses the normal row (no divider) -->
+    <SwitchPreferenceCompat
+        app:key="fmp_send_last_location"
+        app:title="Send Last Location"
+        app:summary="Report location before battery dies"
+        app:defaultValue="true"
+        app:iconSpaceReserved="false"
+        app:widgetLayout="@layout/pref_switch_widget"
+        app:layout="@layout/pref_item_switch_divided" />
+
+
+    <!-- save bar like other screens -->
+    <com.zegoggles.smssync.ui.pref.ActionRowPreference
+        app:key="fmp_save_row"
+        app:selectable="false"
+        app:layout="@layout/pref_save_button_right"/>
+</PreferenceScreen>

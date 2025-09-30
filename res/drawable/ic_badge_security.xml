@@ -1,0 +1,15 @@
+<!-- res/drawable/ic_badge_profile.xml -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp"/>
+            <solid android:color="@color/badge_purple"/>
+        </shape>
+    </item>
+    <item android:width="18dp" android:height="18dp" android:gravity="center">
+        <vector android:width="18dp" android:height="18dp" android:viewportWidth="24" android:viewportHeight="24">
+            <path android:fillColor="@android:color/white"
+                android:pathData="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+        </vector>
+    </item>
+</layer-list>

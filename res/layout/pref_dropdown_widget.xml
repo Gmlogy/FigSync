@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:foreground="?attr/selectableItemBackground"
+    android:clipToPadding="false">
+
+    <!-- Spinner **must** be present with this id -->
+    <Spinner
+        android:id="@+id/spinner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_pref_dropdown"
+        android:paddingStart="16dp"
+        android:paddingEnd="40dp"
+        android:gravity="center_vertical"
+        android:spinnerMode="dropdown" />
+
+    <!-- Chevron overlay to match the mock -->
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="12dp"
+        android:alpha="0.6"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_down_24"
+        android:tint="@color/b44_on_surface" />
+</FrameLayout>

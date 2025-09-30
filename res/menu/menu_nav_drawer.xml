@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group
+        android:id="@+id/group_main"
+        android:checkableBehavior="single">
+    <item
+        android:id="@+id/nav_dashboard"
+        android:title="Dashboard"
+        android:icon="@drawable/ic_nav_home"
+        android:checked="true" />
+
+    <item
+        android:id="@+id/nav_find"
+        android:title="Find My Phone"
+        android:icon="@drawable/ic_nav_pin_outline" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:title="Settings"
+        android:icon="@drawable/ic_nav_settings" />
+
+    </group>
+
+    <!-- acts like a small divider/space -->
+
+    <item
+        android:id="@+id/nav_status"
+        android:title="Cloud Connected"
+        android:icon="@drawable/ic_nav_cloud"
+        android:checkable="false" />
+</menu>

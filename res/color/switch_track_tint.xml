@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- checked: green pill -->
+    <item android:color="@color/b44_primary_20" android:state_checked="true"/>
+    <!-- unchecked: light gray -->
+    <item android:color="@color/b44_outline_30"/>
+</selector>

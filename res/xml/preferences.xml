@@ -1,0 +1,67 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Profile -->
+    <PreferenceCategory
+        app:title="Profile"
+        app:icon="@drawable/ic_badge_profile"/>
+
+    <EditTextPreference
+        app:key="phone_number"
+        app:title="Phone Number"
+        app:useSimpleSummaryProvider="true"
+        app:enabled="false"
+        app:iconSpaceReserved="false"/>
+
+    <!-- Sync Preferences -->
+    <PreferenceCategory
+        app:title="Sync Preferences"
+        app:icon="@drawable/ic_badge_sync"/>
+
+    <SwitchPreferenceCompat
+        app:key="enable_auto_backup"
+        app:title="Auto Sync"
+        app:summary="Sync when device connects"
+        app:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+
+    <!-- Inline dropdown like your screenshot -->
+    <DropDownPreference
+        app:key="regular_timeout_seconds"
+        app:title="Sync Frequency"
+        app:summary="How often to back up data"
+        app:entries="@array/sync_frequency_entries"
+        app:entryValues="@array/sync_frequency_values"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat app:key="sync_sms"      app:title="Sync Messages"  app:defaultValue="true"  app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat app:key="sync_contacts" app:title="Sync Contacts"  app:defaultValue="true"  app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat app:key="sync_photos"   app:title="Sync Photos"    app:defaultValue="true"  app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat app:key="sync_notes"    app:title="Sync Notes"     app:defaultValue="true"  app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat app:key="sync_calendar" app:title="Sync Calendar"  app:defaultValue="true"  app:iconSpaceReserved="false"/>
+
+    <!-- Security -->
+    <PreferenceCategory
+        app:title="Security"
+        app:icon="@drawable/ic_badge_security"/>
+
+    <SwitchPreferenceCompat app:key="encrypt_backups"     app:title="Encrypt Backups"   app:summary="All data is encrypted before upload" app:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat app:key="push_notifications"  app:title="Push Notifications" app:summary="Receive sync status and security alerts" app:defaultValue="true" app:iconSpaceReserved="false"/>
+
+    <!-- Data Management -->
+    <PreferenceCategory
+        app:title="Data Management"
+        app:icon="@drawable/ic_badge_data"/>
+
+    <!-- two buttons in one card -->
+    <com.zegoggles.smssync.ui.pref.ActionRowPreference
+        app:key="data_actions"
+        app:selectable="false"
+        app:layout="@layout/pref_data_management_actions"/>
+
+    <!-- Save button row (right-aligned) -->
+    <com.zegoggles.smssync.ui.pref.ActionRowPreference
+        app:key="save_row"
+        app:selectable="false"
+        app:layout="@layout/pref_save_button_right"/>
+</PreferenceScreen>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_section_card"
+    android:padding="12dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_export_all"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:layout_weight="1"
+        android:text="Export All"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textColor="@color/b44_on_surface"
+        app:icon="@drawable/ic_download_24"
+        app:iconPadding="8dp"
+        app:iconTint="@color/b44_on_surface"
+        app:strokeColor="@color/b44_outline"
+        app:strokeWidth="1dp"
+        app:backgroundTint="@android:color/transparent"
+        app:cornerRadius="12dp"/>
+
+    <Space
+        android:layout_width="12dp"
+        android:layout_height="1dp"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_delete_all"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:layout_weight="1"
+        android:text="Delete All"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textColor="@color/b44_error"
+        app:icon="@drawable/ic_trash_24"
+        app:iconPadding="8dp"
+        app:iconTint="@color/b44_error"
+        app:strokeColor="@color/b44_error"
+        app:strokeWidth="1dp"
+        app:backgroundTint="@android:color/transparent"
+        app:cornerRadius="12dp"/>
+</LinearLayout>

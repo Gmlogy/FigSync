@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/b44_background"
+    tools:context=".activity.fragments.MainFragment">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/white"
+            app:title="Fig Cloud"
+            app:subtitle="+1 (222) 123-4567"
+            app:navigationIcon="@drawable/figcloud1"
+            app:titleTextColor="@color/b44_on_surface"
+            app:subtitleTextColor="@color/b44_on_surface"
+            app:layout_scrollFlags="scroll|enterAlways" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Scrollable content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- Page header -->
+            <TextView
+                android:id="@+id/label_dashboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Backup Dashboard"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:textColor="@color/b44_primary" />
+
+            <TextView
+                android:id="@+id/label_phone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="+1 (555) 123-4567"
+                android:textSize="14sp"
+                android:textColor="@color/b44_on_surface"
+                android:alpha="0.7" />
+
+            <!-- Quick stats 2×2 -->
+            <androidx.gridlayout.widget.GridLayout
+                android:id="@+id/grid_tiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:columnCount="2"
+                app:rowCount="2"
+                app:columnOrderPreserved="false">
+
+                <!-- Tile: Storage Used -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Base44_TileCard_Main"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_columnWeight="1"
+                    app:layout_rowWeight="1"
+                    android:layout_margin="6dp">
+
+                    <LinearLayout
+                        style="@style/Base44_TileContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            style="@style/Base44_TileHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                style="@style/Base44_TileTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Storage Used" />
+
+                            <!-- Badge -->
+                            <FrameLayout
+                                style="@style/Base44_TileBadgeBox"
+                                android:backgroundTint="@color/badge_purple">
+                                <ImageView
+                                    style="@style/Base44_TileBadgeIcon"
+                                    android:src="@drawable/ic_storage_24" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Base44_TileMetric"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_storage_used_value"
+                            android:text="5.1 GB" />
+
+                        <TextView
+                            style="@style/Base44_TileLink"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_storage_free"
+                            android:text="15 GB free" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Tile: Device Status -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Base44_TileCard_Main"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_columnWeight="1"
+                    app:layout_rowWeight="1"
+                    android:layout_margin="6dp">
+
+                    <LinearLayout
+                        style="@style/Base44_TileContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            style="@style/Base44_TileHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                style="@style/Base44_TileTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Device Status" />
+
+                            <!-- Badge -->
+                            <FrameLayout
+                                style="@style/Base44_TileBadgeBox"
+                                android:backgroundTint="@color/badge_green">
+                                <ImageView
+                                    style="@style/Base44_TileBadgeIcon"
+                                    android:src="@drawable/ic_device_24" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Base44_TileMetric"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_device_status_value"
+                            android:text="Online" />
+
+                        <TextView
+                            style="@style/Base44_TilePill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_device_status_label"
+                            android:text="Connected" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Tile: Last Sync -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Base44_TileCard_Main"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_columnWeight="1"
+                    app:layout_rowWeight="1"
+                    android:layout_margin="6dp">
+
+                    <LinearLayout
+                        style="@style/Base44_TileContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            style="@style/Base44_TileHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                style="@style/Base44_TileTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Last Sync" />
+
+                            <!-- Badge -->
+                            <FrameLayout
+                                style="@style/Base44_TileBadgeBox"
+                                android:backgroundTint="@color/badge_blue">
+                                <ImageView
+                                    style="@style/Base44_TileBadgeIcon"
+                                    android:src="@drawable/ic_sync_24" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Base44_TileMetric"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_last_sync_value"
+                            android:text="5 mins ago" />
+
+                        <TextView
+                            style="@style/Base44_TilePill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_last_sync_label"
+                            android:text="Successful" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Tile: Security -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Base44_TileCard_Main"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_columnWeight="1"
+                    app:layout_rowWeight="1"
+                    android:layout_margin="6dp">
+
+                    <LinearLayout
+                        style="@style/Base44_TileContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            style="@style/Base44_TileHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                style="@style/Base44_TileTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Security" />
+
+                            <!-- Badge -->
+                            <FrameLayout
+                                style="@style/Base44_TileBadgeBox"
+                                android:backgroundTint="@color/badge_orange">
+                                <ImageView
+                                    style="@style/Base44_TileBadgeIcon"
+                                    android:src="@drawable/ic_shield_24" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Base44_TileMetric"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_security_value"
+                            android:text="Protected" />
+
+                        <TextView
+                            style="@style/Base44_TilePill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/tile_security_label"
+                            android:text="Encrypted" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </androidx.gridlayout.widget.GridLayout>
+
+            <!-- Sync Control -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_sync_control"
+                style="@style/Base44_SectionCard_Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/label_sync_control"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Sync Control"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@color/b44_on_surface" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_clock_24"
+                            android:tint="@color/b44_on_surface"
+                            android:alpha="0.6"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/label_last_sync_detail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Last sync: 9/25/2025 | Daily sync active"
+                        android:textSize="13sp"
+                        android:textColor="@color/b44_on_surface"
+                        android:alpha="0.7" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/sync_now_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:text="Sync Now"
+                        android:textAllCaps="false"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/b44_on_primary"
+                        app:backgroundTint="@color/b44_primary"
+                        app:cornerRadius="12dp" />
+
+                    <!-- Backup Categories (wrapped chips) -->
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/categories_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:singleLine="false"
+                        app:chipSpacingHorizontal="12dp"
+                        app:chipSpacingVertical="8dp">
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.MaterialComponents.Chip.Action"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Messages"
+                            android:textColor="@color/chip_fg_messages"
+                            android:textSize="13sp"
+                            app:chipIcon="@drawable/ic_messages_16"
+                            app:chipIconTint="@color/chip_fg_messages"
+                            app:iconSize="16dp"
+                            app:chipBackgroundColor="@color/chip_bg_messages"
+                            app:chipStrokeWidth="0dp"
+                            app:ensureMinTouchTargetSize="false"
+                            app:chipStartPadding="8dp"
+                            app:iconEndPadding="6dp"
+                            app:textStartPadding="0dp"
+                            app:chipEndPadding="8dp" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.MaterialComponents.Chip.Action"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Contacts"
+                            android:textColor="@color/chip_fg_contacts"
+                            android:textSize="13sp"
+                            app:chipIcon="@drawable/ic_contacts_16"
+                            app:chipIconTint="@color/chip_fg_contacts"
+                            app:iconSize="16dp"
+                            app:chipBackgroundColor="@color/chip_bg_contacts"
+                            app:chipStrokeWidth="0dp"
+                            app:ensureMinTouchTargetSize="false"
+                            app:chipStartPadding="8dp"
+                            app:iconEndPadding="6dp"
+                            app:textStartPadding="0dp"
+                            app:chipEndPadding="8dp" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.MaterialComponents.Chip.Action"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Photos"
+                            android:textColor="@color/chip_fg_photos"
+                            android:textSize="13sp"
+                            app:chipIcon="@drawable/ic_photos_16"
+                            app:chipIconTint="@color/chip_fg_photos"
+                            app:iconSize="16dp"
+                            app:chipBackgroundColor="@color/chip_bg_photos"
+                            app:chipStrokeWidth="0dp"
+                            app:ensureMinTouchTargetSize="false"
+                            app:chipStartPadding="8dp"
+                            app:iconEndPadding="6dp"
+                            app:textStartPadding="0dp"
+                            app:chipEndPadding="8dp" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.MaterialComponents.Chip.Action"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Notes"
+                            android:textColor="@color/chip_fg_notes"
+                            android:textSize="13sp"
+                            app:chipIcon="@drawable/ic_notes_16"
+                            app:chipIconTint="@color/chip_fg_notes"
+                            app:iconSize="16dp"
+                            app:chipBackgroundColor="@color/chip_bg_notes"
+                            app:chipStrokeWidth="0dp"
+                            app:ensureMinTouchTargetSize="false"
+                            app:chipStartPadding="8dp"
+                            app:iconEndPadding="6dp"
+                            app:textStartPadding="0dp"
+                            app:chipEndPadding="8dp" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.MaterialComponents.Chip.Action"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calendar"
+                            android:textColor="@color/chip_fg_calendar"
+                            android:textSize="13sp"
+                            app:chipIcon="@drawable/ic_calendar_16"
+                            app:chipIconTint="@color/chip_fg_calendar"
+                            app:iconSize="16dp"
+                            app:chipBackgroundColor="@color/chip_bg_calendar"
+                            app:chipStrokeWidth="0dp"
+                            app:ensureMinTouchTargetSize="false"
+                            app:chipStartPadding="8dp"
+                            app:iconEndPadding="6dp"
+                            app:textStartPadding="0dp"
+                            app:chipEndPadding="8dp" />
+                    </com.google.android.material.chip.ChipGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Storage -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_storage"
+                style="@style/Base44_SectionCard_Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <!-- Header badge -->
+                        <FrameLayout
+                            style="@style/Base44_TileBadgeBox"
+                            android:backgroundTint="@color/badge_purple">
+                            <ImageView
+                                style="@style/Base44_TileBadgeIcon"
+                                android:src="@drawable/ic_storage_bold_24" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/label_storage"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="Storage"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@color/b44_on_surface" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/label_storage_sub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="5.5 GB of 15.0 GB used"
+                        android:textSize="13sp"
+                        android:textColor="@color/b44_on_surface"
+                        android:alpha="0.7" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/label_usage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Usage"
+                            android:textSize="13sp"
+                            android:textColor="@color/b44_on_surface"
+                            android:alpha="0.8" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/storage_progress"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="8dp"
+                            android:indeterminate="false"
+                            android:progress="36"
+                            app:trackCornerRadius="4dp"
+                            app:trackThickness="8dp" />
+
+                        <TextView
+                            android:id="@+id/label_usage_percent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="36.3%"
+                            android:textSize="12sp"
+                            android:textColor="@color/b44_on_surface"
+                            android:alpha="0.8" />
+                    </LinearLayout>
+
+                    <!-- Storage rows -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp">
+
+                        <!-- Photos -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="4dp"
+                            android:gravity="center_vertical">
+
+                            <FrameLayout
+                                style="@style/Base44_RowBadgeBox"
+                                android:backgroundTint="@color/badge_purple">
+                                <ImageView
+                                    style="@style/Base44_RowBadgeIcon"
+                                    android:src="@drawable/ic_photos_18" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Photos"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1,247 items"
+                                android:textSize="12sp"
+                                android:textColor="@color/b44_on_surface"
+                                android:alpha="0.6"
+                                android:layout_marginEnd="10dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4.2 GB"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+                        </LinearLayout>
+
+                        <!-- Messages -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="4dp"
+                            android:gravity="center_vertical">
+
+                            <FrameLayout
+                                style="@style/Base44_RowBadgeBox"
+                                android:backgroundTint="@color/badge_blue">
+                                <ImageView
+                                    style="@style/Base44_RowBadgeIcon"
+                                    android:src="@drawable/ic_messages_18" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Messages"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="8,432 items"
+                                android:textSize="12sp"
+                                android:textColor="@color/b44_on_surface"
+                                android:alpha="0.6"
+                                android:layout_marginEnd="10dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="800 MB"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+                        </LinearLayout>
+
+                        <!-- Notes -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="4dp"
+                            android:gravity="center_vertical">
+
+                            <FrameLayout
+                                style="@style/Base44_RowBadgeBox"
+                                android:backgroundTint="@color/badge_orange">
+                                <ImageView
+                                    style="@style/Base44_RowBadgeIcon"
+                                    android:src="@drawable/ic_notes_18" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Notes"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="58 notes"
+                                android:textSize="12sp"
+                                android:textColor="@color/b44_on_surface"
+                                android:alpha="0.6"
+                                android:layout_marginEnd="10dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="200 MB"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+                        </LinearLayout>
+
+                        <!-- Calendar -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="4dp"
+                            android:gravity="center_vertical">
+
+                            <FrameLayout
+                                style="@style/Base44_RowBadgeBox"
+                                android:backgroundTint="@color/badge_green">
+                                <ImageView
+                                    style="@style/Base44_RowBadgeIcon"
+                                    android:src="@drawable/ic_calendar_18" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Calendar"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="412 events"
+                                android:textSize="12sp"
+                                android:textColor="@color/b44_on_surface"
+                                android:alpha="0.6"
+                                android:layout_marginEnd="10dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="150 MB"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+                        </LinearLayout>
+
+                        <!-- Contacts -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="4dp"
+                            android:gravity="center_vertical">
+
+                            <FrameLayout
+                                style="@style/Base44_RowBadgeBox"
+                                android:backgroundTint="@color/badge_blue">
+                                <ImageView
+                                    style="@style/Base44_RowBadgeIcon"
+                                    android:src="@drawable/ic_contacts_18" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Contacts"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="156 items"
+                                android:textSize="12sp"
+                                android:textColor="@color/b44_on_surface"
+                                android:alpha="0.6"
+                                android:layout_marginEnd="10dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="100 MB"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="@color/b44_on_surface" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
